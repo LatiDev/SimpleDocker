@@ -19,21 +19,19 @@ conn = psycopg2.connect(
 cur = conn.cursor()
 
 cur.execute("""
-    CREATE TABLE IF NOT EXISTS products (
+    DROP TABLE IF EXISTS products;
+    
+    CREATE TABLE products (
         id serial PRIMARY KEY, 
         name varchar(100), 
         price float
     );
-""")
 
-cur.execute("SELECT COUNT(*) FROM products;")
-if cur.fetchone()[0] == 0:
-    cur.execute("""
-        INSERT INTO products (name, price) VALUES
-        ('Product A', 1),
-        ('Product B', 2),
-        ('Product C', 3);
-    """)
+    INSERT INTO products (name, price) VALUES
+    ('Product A', 1),
+    ('Product B', 2),
+    ('Product C', 3);
+""")
 
 conn.commit()
 cur.close()
